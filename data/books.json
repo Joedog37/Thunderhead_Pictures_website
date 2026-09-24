@@ -1,0 +1,99 @@
+[
+  {
+    "id": "peaches-banana-hope",
+    "title": "Peaches & Banana Hope",
+    "series": "Illustrated & Story Work",
+    "category": "Illustrated / Fiction",
+    "status": "published",
+    "coverImage": "assets/images/books/peaches-banana-hope.jpg",
+    "tagline": "A heartwarming and imaginative journey of resilience, wonder, and friendship.",
+    "synopsis": "Peaches & Banana Hope brings an imaginative, heartwarming story to life with vivid character charm and emotional depth. Published in 2025 as a premium hardcover edition, this captivating work weaves themes of hope, connection, and discovery across memorable storyscapes.",
+    "excerpt": "### Opening Chapter: The Journey Begins\n\nThe morning mist hung low over the orchard, carrying the crisp scent of fresh dew and ripe fruit. In the quiet stillness before dawn, every rustle among the leaves felt like the beginning of an adventure.\n\n\"Are you ready?\" a small voice asked, peering through the branches.\n\nThere was no turning back now. The world outside the canopy was vast, untamed, and filled with questions waiting to be answered.",
+    "publishedDate": "2025",
+    "pages": "Hardcover Edition",
+    "featured": true,
+    "links": [
+      {
+        "store": "Order Hardcover on Lulu",
+        "url": "https://www.lulu.com/shop/joseph-rice/peaches-banana-hope/hardcover/product-w47ywkv.html",
+        "primary": true,
+        "badge": "Direct from Author (Lulu)"
+      },
+      {
+        "store": "Joseph Rice Lulu Spotlight",
+        "url": "https://www.lulu.com/spotlight/josephrice",
+        "primary": false,
+        "badge": "Author Catalog"
+      }
+    ]
+  },
+  {
+    "id": "my-story-in-space-1",
+    "title": "My Story in Space",
+    "series": "My Story in Space Series (Book 1)",
+    "category": "Sci-Fi Novel",
+    "status": "published",
+    "coverImage": "assets/images/books/my-story-in-space-1.jpg",
+    "tagline": "An extraordinary journey across the uncharted cosmos.",
+    "synopsis": "Set in a vast and unforgiving galaxy, My Story in Space chronicles personal trials, unexpected cosmic encounters, and interstellar survival. When distant horizons beckon, ordinary resolve is tested against cosmic wonders and lurking perils in deep space.",
+    "excerpt": "### Chapter 1: The First Jump\n\nThe hum of the drive coils resonated through the bulkhead, a steady vibration that felt more like a heartbeat than machinery. Beyond the viewports, the starfields stretched into infinity—sharp pinpricks of light suspended in absolute black.\n\n\"All stations report green,\" the console chimed softly. \n\nI looked down at the navigation coordinates. Every journey begins with a single calculation, but out here at the edge of known space, a degree of error meant drifting forever between the stellar drifts. With a final breath, I engaged the sub-light throttle.\n\nThe stars didn't streak—they blossomed.",
+    "publishedDate": "2021",
+    "pages": "Paperback, Hardcover & Audiobook",
+    "hasAudiobook": true,
+    "featured": true,
+    "links": [
+      {
+        "store": "Buy Paperback on Lulu",
+        "url": "https://www.lulu.com/shop/joseph-rice/my-story-in-space/paperback/product-18967926.html",
+        "primary": true,
+        "badge": "Direct from Author (Lulu)"
+      },
+      {
+        "store": "Listen to Audiobook",
+        "url": "https://www.lulu.com/spotlight/josephrice",
+        "primary": false,
+        "badge": "Audiobook Edition"
+      },
+      {
+        "store": "Joseph Rice Lulu Spotlight",
+        "url": "https://www.lulu.com/spotlight/josephrice",
+        "primary": false,
+        "badge": "Author Catalog"
+      }
+    ]
+  },
+  {
+    "id": "my-story-in-space-2",
+    "title": "My Story In Space 2: Tammy & Hannah Burden Adventures",
+    "series": "My Story in Space Series (Book 2)",
+    "category": "Sci-Fi Novel",
+    "status": "published",
+    "coverImage": "assets/images/books/my-story-in-space-2.jpg",
+    "tagline": "The saga continues with thrilling new adventures across deep space frontiers.",
+    "synopsis": "Continuing the saga of My Story in Space, Book 2 follows the Tammy & Hannah Burden Adventures into deeper uncharted territories. Confronting new orbital anomalies, space hazards, and distant cosmic mysteries, the crew must rely on quick thinking and steadfast courage.",
+    "excerpt": "### Chapter 1: Signals from the Void\n\nThe sensor array pulsed with an irregular rhythm—a beacon where stellar charts showed only empty vacuum. \n\n\"Sensors can't penetrate the atmospheric fringe,\" Tammy noted, adjusting the telemetry monitors. But we had traveled too far across the void to turn back now.\n\nWhatever was waiting in the silence was about to wake up.",
+    "publishedDate": "2022",
+    "pages": "Hardcover & eBook",
+    "featured": true,
+    "links": [
+      {
+        "store": "Buy Hardcover on Lulu",
+        "url": "https://www.lulu.com/shop/joseph-rice/my-story-in-space-2/hardcover/product-6dvrne.html",
+        "primary": true,
+        "badge": "Hardcover on Lulu"
+      },
+      {
+        "store": "Get eBook Edition",
+        "url": "https://www.lulu.com/shop/joseph-rice/my-story-in-space-2-tammy-hannah-burden-adventures/ebook/product-gmdrwy.html",
+        "primary": false,
+        "badge": "eBook Edition"
+      },
+      {
+        "store": "Joseph Rice Lulu Spotlight",
+        "url": "https://www.lulu.com/spotlight/josephrice",
+        "primary": false,
+        "badge": "Author Catalog"
+      }
+    ]
+  }
+]

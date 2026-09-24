@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#140826" />
+      <stop offset="50%" stop-color="#2d114d" />
+      <stop offset="100%" stop-color="#4a154b" />
+    </linearGradient>
+    <radialGradient id="nebula2" cx="40%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#e879f9" stop-opacity="0.5"/>
+      <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="transparent"/>
+    </radialGradient>
+  </defs>
+  
+  <rect width="400" height="600" fill="url(#bg2)"/>
+  <circle cx="160" cy="240" r="200" fill="url(#nebula2)"/>
+
+  <!-- Stars -->
+  <circle cx="60" cy="110" r="1.5" fill="#fff" opacity="0.8"/>
+  <circle cx="340" cy="80" r="2" fill="#fff" opacity="0.9"/>
+  <circle cx="180" cy="210" r="1.3" fill="#fff" opacity="0.7"/>
+  <circle cx="310" cy="380" r="1.8" fill="#fff" opacity="0.8"/>
+  <circle cx="80" cy="500" r="1.2" fill="#fff" opacity="0.6"/>
+
+  <!-- Deep space portal / anomaly -->
+  <circle cx="200" cy="320" r="90" fill="none" stroke="#e879f9" stroke-width="2" stroke-dasharray="8 4"/>
+  <circle cx="200" cy="320" r="60" fill="#0c0414" stroke="#38bdf8" stroke-width="2"/>
+  <polygon points="200,285 230,340 170,340" fill="none" stroke="#f59e0b" stroke-width="2.5" opacity="0.9"/>
+
+  <!-- Header Series Tag -->
+  <rect x="50" y="45" width="300" height="28" rx="14" fill="rgba(232, 121, 249, 0.15)" stroke="#e879f9" stroke-width="1"/>
+  <text x="200" y="64" font-family="'Outfit', 'Inter', sans-serif" font-size="12" font-weight="700" fill="#e879f9" text-anchor="middle" letter-spacing="2">BOOK TWO • THE DEEP REACH</text>
+
+  <!-- Title -->
+  <text x="200" y="140" font-family="'Outfit', 'Inter', sans-serif" font-size="34" font-weight="900" fill="#ffffff" text-anchor="middle" letter-spacing="1">MY STORY</text>
+  <text x="200" y="180" font-family="'Outfit', 'Inter', sans-serif" font-size="28" font-weight="800" fill="#e879f9" text-anchor="middle" letter-spacing="4">IN SPACE II</text>
+
+  <!-- Divider -->
+  <line x1="120" y1="470" x2="280" y2="470" stroke="#f59e0b" stroke-width="2"/>
+
+  <!-- Author / Brand -->
+  <text x="200" y="515" font-family="'Inter', sans-serif" font-size="14" font-weight="600" fill="#cbd5e1" text-anchor="middle" letter-spacing="3">THUNDERHEAD PICTURES</text>
+  <text x="200" y="540" font-family="'Inter', sans-serif" font-size="12" font-weight="400" fill="#94a3b8" text-anchor="middle">Official Sequel Edition</text>
+</svg>

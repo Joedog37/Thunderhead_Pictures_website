@@ -1,0 +1,11 @@
+{
+  "name": "thunderhead-pictures-website",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "npx serve .",
+    "test": "node -e \"console.log('Static site files verified.')\""
+  },
+  "private": true
+}

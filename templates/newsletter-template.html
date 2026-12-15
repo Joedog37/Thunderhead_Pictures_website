@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>Thunderhead Pictures | Dispatch & Release Alerts</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #080b11;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      color: #e2e8f0;
+      -webkit-font-smoothing: antialiased;
+    }
+    table {
+      border-spacing: 0;
+      border-collapse: collapse;
+    }
+    td {
+      padding: 0;
+    }
+    img {
+      border: 0;
+      display: block;
+    }
+    .wrapper {
+      width: 100%;
+      table-layout: fixed;
+      background-color: #080b11;
+      padding-bottom: 40px;
+    }
+    .main {
+      background-color: #0f172a;
+      margin: 0 auto;
+      width: 100%;
+      max-width: 620px;
+      border-radius: 12px;
+      border: 1px solid #1e293b;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    }
+    .header-banner {
+      background: linear-gradient(135deg, #091322 0%, #1e1b4b 50%, #0f172a 100%);
+      padding: 35px 25px;
+      text-align: center;
+      border-bottom: 2px solid #38bdf8;
+    }
+    .logo-img {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      border: 2px solid #38bdf8;
+      box-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
+    }
+    .brand-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: 1px;
+      margin: 0;
+      text-transform: uppercase;
+    }
+    .brand-tagline {
+      font-size: 13px;
+      color: #94a3b8;
+      margin-top: 6px;
+      letter-spacing: 1px;
+    }
+    .content-block {
+      padding: 30px 28px;
+    }
+    .greeting {
+      font-size: 18px;
+      font-weight: 700;
+      color: #f8fafc;
+      margin-top: 0;
+      margin-bottom: 14px;
+    }
+    .body-text {
+      font-size: 15px;
+      line-height: 1.65;
+      color: #cbd5e1;
+      margin-bottom: 20px;
+    }
+    .card-section {
+      background-color: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+    .card-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #38bdf8;
+      background-color: rgba(56, 189, 248, 0.12);
+      padding: 3px 8px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+    .card-tag-gold {
+      color: #fbbf24;
+      background-color: rgba(251, 191, 36, 0.12);
+    }
+    .card-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #f8fafc;
+      margin: 0 0 10px 0;
+    }
+    .card-desc {
+      font-size: 14px;
+      line-height: 1.55;
+      color: #94a3b8;
+      margin: 0 0 16px 0;
+    }
+    .btn-primary {
+      display: inline-block;
+      background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+      color: #ffffff !important;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 20px;
+      border-radius: 6px;
+      margin-right: 8px;
+      margin-bottom: 8px;
+    }
+    .btn-gold {
+      display: inline-block;
+      background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+      color: #ffffff !important;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 20px;
+      border-radius: 6px;
+      margin-right: 8px;
+      margin-bottom: 8px;
+    }
+    .btn-outline {
+      display: inline-block;
+      background: transparent;
+      border: 1px solid #475569;
+      color: #cbd5e1 !important;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 9px 18px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+    .social-bar {
+      border-top: 1px solid #1e293b;
+      padding: 24px 28px;
+      text-align: center;
+      background-color: #0b1120;
+    }
+    .social-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+    }
+    .social-link {
+      color: #38bdf8;
+      text-decoration: none;
+      font-size: 13px;
+      margin: 0 10px;
+    }
+    .social-link:hover {
+      text-decoration: underline;
+    }
+    .footer-note {
+      font-size: 12px;
+      color: #64748b;
+      line-height: 1.5;
+      text-align: center;
+      padding: 20px 28px 25px;
+    }
+    .footer-note a {
+      color: #94a3b8;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <table role="presentation" style="width: 100%; border-collapse: collapse;">
+      <tr>
+        <td style="text-align: center; padding: 25px 15px 0;">
+          <div class="main">
+            <!-- Header with Official Logo -->
+            <div class="header-banner">
+              <img src="https://thunderheadpictures.com/assets/images/logo/thunderhead-logo-round.png" alt="Thunderhead Pictures Logo" class="logo-img">
+              <h1 class="brand-title">Thunderhead Pictures</h1>
+              <div class="brand-tagline">Stories in Motion &bull; Worlds in Print</div>
+            </div>
+
+            <!-- Content Area -->
+            <div class="content-block">
+              <h2 class="greeting">Greetings from the Creative Studio,</h2>
+              <p class="body-text">
+                Welcome to the latest Thunderhead Pictures dispatch! Here is what is new in the studio, from latest YouTube releases and behind-the-scenes milestones to new book publishing updates.
+              </p>
+
+              <!-- Video Feature Box -->
+              <div class="card-section">
+                <span class="card-tag">Latest Video Production</span>
+                <h3 class="card-title">Production Title: Behind The Scenes & Deep Dive</h3>
+                <p class="card-desc">
+                  Catch our latest YouTube release exploring story lore, cinematic visual effects, and upcoming creative releases.
+                </p>
+                <a href="https://www.youtube.com/@thunderheadpictures" class="btn-primary" target="_blank">Watch on YouTube &rarr;</a>
+                <a href="https://thunderheadpictures.com/#videos" class="btn-outline" target="_blank">View Video Hub</a>
+              </div>
+
+              <!-- Book Spotlight Box -->
+              <div class="card-section">
+                <span class="card-tag card-tag-gold">Author & Book Spotlight</span>
+                <h3 class="card-title">Featured Title by Joseph Rice</h3>
+                <p class="card-desc">
+                  Explore published sci-fi sagas and illustrated stories available in hardcover, paperback, eBook, and audiobook formats.
+                </p>
+                <a href="https://www.lulu.com/spotlight/josephrice" class="btn-gold" target="_blank">Order on Lulu Spotlight</a>
+                <a href="https://thunderheadpictures.com/#books" class="btn-outline" target="_blank">Read Sample Chapters</a>
+              </div>
+
+              <!-- Creator Note -->
+              <p class="body-text">
+                Thank you for being part of our creative journey. Your support fuels every film, animation frame, and written chapter.
+              </p>
+              <p class="body-text" style="margin-bottom: 0;">
+                Warm regards,<br>
+                <strong>Joseph Rice</strong><br>
+                <span style="color: #94a3b8; font-size: 13px;">Creator, Thunderhead Pictures</span>
+              </p>
+            </div>
+
+            <!-- Social Links Bar -->
+            <div class="social-bar">
+              <div class="social-title">Stay Connected</div>
+              <a href="https://www.youtube.com/@thunderheadpictures" class="social-link" target="_blank">YouTube Channel</a> &bull;
+              <a href="https://www.lulu.com/spotlight/josephrice" class="social-link" target="_blank">Lulu Author Spotlight</a> &bull;
+              <a href="https://thunderheadpictures.com/" class="social-link" target="_blank">Official Website</a> &bull;
+              <a href="mailto:thunderheadpictures@gmail.com" class="social-link">Official Email</a>
+            </div>
+
+            <!-- Footer / Unsubscribe Notice -->
+            <div class="footer-note">
+              You are receiving this update because you subscribed to project release alerts on Thunderhead Pictures.<br>
+              Thunderhead Pictures &bull; <a href="mailto:thunderheadpictures@gmail.com">thunderheadpictures@gmail.com</a><br>
+              <a href="https://thunderheadpictures.com/">Visit Website</a> &bull; <a href="#">Unsubscribe / Manage Preferences</a>
+            </div>
+          </div>
+        </td>
+      </tr>
+    </table>
+  </div>
+</body>
+</html>

@@ -58,10 +58,16 @@
           badge: "Direct from Author (Lulu)"
         },
         {
-          store: "Listen to Audiobook",
-          url: "https://www.lulu.com/spotlight/josephrice",
+          store: "Buy Paperback on Amazon",
+          url: "https://www.amazon.com/My-Story-Space-Joseph-Rice/dp/138791653X",
           primary: false,
-          badge: "Audiobook Edition"
+          badge: "Amazon Paperback"
+        },
+        {
+          store: "Audible & Amazon Audiobook",
+          url: "https://www.amazon.com/My-Story-in-Space/dp/B09C6PCCB7",
+          primary: false,
+          badge: "Audiobook & Audible"
         },
         {
           store: "Joseph Rice Lulu Spotlight",
@@ -90,6 +96,18 @@
           url: "https://www.lulu.com/shop/joseph-rice/my-story-in-space-2/hardcover/product-6dvrne.html",
           primary: true,
           badge: "Hardcover on Lulu"
+        },
+        {
+          store: "Buy on Amazon",
+          url: "https://www.amazon.com/My-Story-Space-Joseph-Rice/dp/1678054542",
+          primary: false,
+          badge: "Amazon Edition"
+        },
+        {
+          store: "Kindle eBook on Amazon",
+          url: "https://www.amazon.com/My-Story-Space-Hannah-Adventures-ebook/dp/B0B7C5W792",
+          primary: false,
+          badge: "Amazon Kindle"
         },
         {
           store: "Get eBook Edition",
@@ -194,6 +212,79 @@
   }
 
   /**
+   * Render action buttons for individual book cards
+   */
+  function renderCardActionButtons(book, isUpcoming) {
+    const previewBtn = `
+      <button type="button" class="btn btn-secondary btn-sm btn-preview-trigger" data-book-id="${escapeHtml(book.id)}">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+          <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+        </svg>
+        <span>Read Excerpt</span>
+      </button>
+    `;
+
+    const links = book.links || [];
+    const luluLink = links.find(l => l.store.toLowerCase().includes('lulu'));
+    const amazonLink = links.find(l => l.store.toLowerCase().includes('amazon') && !l.store.toLowerCase().includes('kindle'));
+    const kindleLink = links.find(l => l.store.toLowerCase().includes('kindle'));
+
+    let storeButtons = '';
+
+    if (luluLink) {
+      storeButtons += `
+        <a href="${escapeHtml(luluLink.url)}" 
+           target="_blank" 
+           rel="noopener noreferrer" 
+           class="btn btn-lulu btn-sm"
+           title="Order on Lulu Bookstore">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span>${isUpcoming ? 'Lulu Channel' : 'Buy on Lulu'}</span>
+        </a>
+      `;
+    }
+
+    if (amazonLink) {
+      storeButtons += `
+        <a href="${escapeHtml(amazonLink.url)}" 
+           target="_blank" 
+           rel="noopener noreferrer" 
+           class="btn btn-amazon btn-sm"
+           title="Order on Amazon">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span>Buy on Amazon</span>
+        </a>
+      `;
+    } else if (kindleLink) {
+      storeButtons += `
+        <a href="${escapeHtml(kindleLink.url)}" 
+           target="_blank" 
+           rel="noopener noreferrer" 
+           class="btn btn-amazon btn-sm"
+           title="Order on Amazon Kindle">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span>Amazon Kindle</span>
+        </a>
+      `;
+    }
+
+    return previewBtn + storeButtons;
+  }
+
+  /**
    * Render book cards grid
    */
   function renderBookGrid() {
@@ -217,7 +308,6 @@
 
     bookGrid.innerHTML = filtered.map(book => {
       const isUpcoming = book.status === 'upcoming';
-      const primaryLink = book.links && book.links.find(l => l.primary) || (book.links && book.links[0]);
 
       return `
         <article class="book-card" data-book-id="${escapeHtml(book.id)}">
@@ -252,27 +342,7 @@
             <p class="book-synopsis-preview">${escapeHtml(book.synopsis)}</p>
 
             <div class="book-actions">
-              <button type="button" class="btn btn-secondary btn-sm btn-preview-trigger" data-book-id="${escapeHtml(book.id)}">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
-                  <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
-                </svg>
-                <span>Read Excerpt</span>
-              </button>
-
-              ${primaryLink ? `
-                <a href="${escapeHtml(primaryLink.url)}" 
-                   target="_blank" 
-                   rel="noopener noreferrer" 
-                   class="btn ${primaryLink.store.includes('Lulu') ? 'btn-lulu' : 'btn-outline'} btn-sm">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                    <circle cx="9" cy="21" r="1"></circle>
-                    <circle cx="20" cy="21" r="1"></circle>
-                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
-                  </svg>
-                  <span>${isUpcoming ? 'Lulu Channel' : 'Buy on Lulu'}</span>
-                </a>
-              ` : ''}
+              ${renderCardActionButtons(book, isUpcoming)}
             </div>
           </div>
         </article>
@@ -377,12 +447,21 @@
     return `
       <div class="store-links-grid">
         ${links.map(link => {
-          const isLulu = link.store.toLowerCase().includes('lulu');
+          const lower = (link.store + ' ' + (link.badge || '')).toLowerCase();
+          const isLulu = lower.includes('lulu');
+          const isAudible = lower.includes('audible') || lower.includes('audiobook');
+          const isAmazon = lower.includes('amazon');
+
+          let btnClass = 'store-btn-secondary';
+          if (isLulu) btnClass = 'store-btn-lulu';
+          else if (isAudible) btnClass = 'store-btn-audible';
+          else if (isAmazon) btnClass = 'store-btn-amazon';
+
           return `
             <a href="${escapeHtml(link.url)}" 
                target="_blank" 
                rel="noopener noreferrer" 
-               class="store-btn ${isLulu ? 'store-btn-lulu' : 'store-btn-secondary'}">
+               class="store-btn ${btnClass}">
               <div class="store-btn-content">
                 <span class="store-name">${escapeHtml(link.store)}</span>
                 ${link.badge ? `<span class="store-badge">${escapeHtml(link.badge)}</span>` : ''}

@@ -22,6 +22,9 @@ The platform showcases independent films, YouTube video productions, published b
 ```
 Thunderhead Pictures website/
 ├── index.html               # Main website entry point
+├── podcast.html             # Dedicated podcast hub & Anchor audio stream
+├── films.html               # Dedicated films, series & playlist showcase
+├── books.html               # Dedicated author reading room & bibliography
 ├── PLAN.md                  # Project specification, architecture & roadmap
 ├── README.md                # Hosting & deployment documentation
 ├── docker-compose.yml       # Docker Compose setup for TrueNAS / local hosting
@@ -38,12 +41,14 @@ Thunderhead Pictures website/
 ├── data/
 │   ├── books.json           # Catalog of published/upcoming books & audiobooks
 │   └── videos.json          # Video catalog & offline feed cache
+├── templates/
+│   └── newsletter-template.html # Responsive email newsletter template
 └── assets/
     ├── images/
     │   ├── author/          # Author portrait photo
     │   ├── books/           # High-resolution book covers
-    │   └── banners/         # Hero & section banners
-    └── icons/               # Brand & social SVG icons
+    │   └── logo/            # High-resolution brand marks & logos
+    └── icons/               # Multi-resolution favicons & touch icons
 ```
 
 ---
@@ -126,4 +131,4 @@ Your website will be live globally at `https://<your-node-name>.ts.net` with aut
 - **✓ Step 4**: About Brand Narrative & Community Hub
 - **✓ Step 5**: SEO, Social Meta Cards, JSON-LD Structured Data & Performance
 - **✓ Step 6**: Docker Compose & TrueNAS Server Deployment Configuration
-- **Step 7**: Audiobook Showcase, Podcast Hub, & Multi-Page Expansion (Dedicated pages for `books.html`, `podcast.html`, and `films.html`)
+- **✓ Step 7**: Audiobook Showcase, Podcast Hub, & Multi-Page Expansion (`books.html`, `podcast.html`, and `films.html`)

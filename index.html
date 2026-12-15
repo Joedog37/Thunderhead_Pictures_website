@@ -15,8 +15,13 @@
   <link rel="canonical" href="https://thunderheadpictures.com/">
 
   <!-- Favicon and App Icons -->
-  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
-  <link rel="apple-touch-icon" href="assets/icons/favicon.svg">
+  <link rel="icon" type="image/x-icon" href="assets/icons/favicon.ico?v=2">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/icons/favicon-64.png?v=2">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png?v=2">
+  <link rel="icon" type="image/png" href="assets/icons/favicon.png?v=2">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg?v=2">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png?v=2">
+  <link rel="shortcut icon" href="assets/icons/favicon-32.png?v=2">
 
   <!-- Open Graph / Facebook / Discord -->
   <meta property="og:type" content="website">
@@ -24,8 +29,10 @@
   <meta property="og:site_name" content="Thunderhead Pictures">
   <meta property="og:title" content="Thunderhead Pictures | Films, Videos & Books by Joseph Rice">
   <meta property="og:description" content="Official creator headquarters for Thunderhead Pictures. Stream independent video productions, explore published sci-fi sagas and illustrated stories.">
-  <meta property="og:image" content="https://img.youtube.com/vi/ZYz3fIpPHQQ/hqdefault.jpg">
-  <meta property="og:image:alt" content="Thunderhead Pictures - Visuals & Fiction">
+  <meta property="og:image" content="https://thunderheadpictures.com/assets/images/logo/thunderhead-pictures-logo.jpg">
+  <meta property="og:image:alt" content="Thunderhead Pictures Official Logo">
+  <meta property="og:image:width" content="960">
+  <meta property="og:image:height" content="960">
   <meta property="og:locale" content="en_US">
 
   <!-- Twitter Card -->
@@ -33,7 +40,8 @@
   <meta name="twitter:url" content="https://thunderheadpictures.com/">
   <meta name="twitter:title" content="Thunderhead Pictures | Films, Videos & Books by Joseph Rice">
   <meta name="twitter:description" content="Official creator headquarters for Thunderhead Pictures. Stream independent video productions, explore published sci-fi sagas and illustrated stories.">
-  <meta name="twitter:image" content="https://img.youtube.com/vi/ZYz3fIpPHQQ/hqdefault.jpg">
+  <meta name="twitter:image" content="https://thunderheadpictures.com/assets/images/logo/thunderhead-pictures-logo.jpg">
+  <meta name="twitter:image:alt" content="Thunderhead Pictures Official Logo">
 
   <!-- Performance Preconnect & Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -67,12 +75,15 @@
         "@id": "https://thunderheadpictures.com/#organization",
         "name": "Thunderhead Pictures",
         "url": "https://thunderheadpictures.com/",
-        "logo": "https://thunderheadpictures.com/assets/icons/favicon.svg",
+        "logo": "https://thunderheadpictures.com/assets/images/logo/thunderhead-pictures-logo.jpg",
+        "image": "https://thunderheadpictures.com/assets/images/logo/thunderhead-pictures-logo.jpg",
+        "email": "thunderheadpictures@gmail.com",
         "founder": {
           "@id": "https://thunderheadpictures.com/#author"
         },
         "sameAs": [
           "https://www.youtube.com/@thunderheadpictures",
+          "https://www.facebook.com/thunderheadpictures",
           "https://www.lulu.com/spotlight/josephrice"
         ]
       },
@@ -81,11 +92,13 @@
         "@id": "https://thunderheadpictures.com/#author",
         "name": "Joseph Rice",
         "jobTitle": "Filmmaker & Author",
+        "email": "thunderheadpictures@gmail.com",
         "worksFor": {
           "@id": "https://thunderheadpictures.com/#organization"
         },
         "sameAs": [
           "https://www.youtube.com/@thunderheadpictures",
+          "https://www.facebook.com/thunderheadpictures",
           "https://www.lulu.com/spotlight/josephrice"
         ]
       },
@@ -111,6 +124,10 @@
           "@id": "https://thunderheadpictures.com/#author"
         },
         "url": "https://www.lulu.com/shop/joseph-rice/my-story-in-space/paperback/product-18967926.html",
+        "sameAs": [
+          "https://www.amazon.com/My-Story-Space-Joseph-Rice/dp/138791653X",
+          "https://www.amazon.com/My-Story-in-Space/dp/B09C6PCCB7"
+        ],
         "bookFormat": "https://schema.org/Paperback",
         "datePublished": "2021",
         "inLanguage": "en-US",
@@ -126,6 +143,10 @@
           "@id": "https://thunderheadpictures.com/#author"
         },
         "url": "https://www.lulu.com/shop/joseph-rice/my-story-in-space-2/hardcover/product-6dvrne.html",
+        "sameAs": [
+          "https://www.amazon.com/My-Story-Space-Joseph-Rice/dp/1678054542",
+          "https://www.amazon.com/My-Story-Space-Hannah-Adventures-ebook/dp/B0B7C5W792"
+        ],
         "bookFormat": "https://schema.org/Hardcover",
         "datePublished": "2022",
         "inLanguage": "en-US",
@@ -157,18 +178,16 @@
   <header class="site-header" role="banner">
     <div class="container header-container">
       <a href="#hero" class="brand-logo" aria-label="Thunderhead Pictures Home">
-        <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
-          <path d="m13 14-3 5h4l-2 5" stroke="var(--accent-gold)" stroke-width="2.2"/>
-        </svg>
-        <span>THUNDERHEAD</span>
+        <img src="assets/images/logo/thunderhead-logo-40.png" alt="Thunderhead Pictures" class="brand-logo-img" width="40" height="40" loading="eager">
+        <span class="brand-logo-text">THUNDERHEAD</span>
       </a>
 
       <!-- Desktop Navigation Menu -->
       <nav class="nav-menu" aria-label="Main Navigation">
         <a href="#hero" class="nav-link active">Home</a>
-        <a href="#videos" class="nav-link">Videos</a>
-        <a href="#books" class="nav-link">Books</a>
+        <a href="films.html" class="nav-link">Films & Series</a>
+        <a href="books.html" class="nav-link">Books & Audio</a>
+        <a href="podcast.html" class="nav-link">Podcast Hub</a>
         <a href="#about" class="nav-link">About</a>
         <a href="#contact" class="nav-link">Contact</a>
       </nav>
@@ -195,8 +214,9 @@
   <aside id="mobile-nav-drawer" class="mobile-nav-drawer" aria-label="Mobile Navigation" aria-hidden="true">
     <div class="mobile-nav-list">
       <a href="#hero" class="mobile-nav-link active">Home</a>
-      <a href="#videos" class="mobile-nav-link">Videos & Films</a>
-      <a href="#books" class="mobile-nav-link">Books & Stories</a>
+      <a href="films.html" class="mobile-nav-link">Films & Series Hub</a>
+      <a href="books.html" class="mobile-nav-link">Books & Audiobooks</a>
+      <a href="podcast.html" class="mobile-nav-link">Podcast & Episodes</a>
       <a href="#about" class="mobile-nav-link">About Creator</a>
       <a href="#contact" class="mobile-nav-link">Contact & Community</a>
     </div>
@@ -314,6 +334,10 @@
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
                   <span>@thunderheadpictures</span>
                 </a>
+                <a href="https://www.facebook.com/thunderheadpictures" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-ghost" aria-label="Visit Thunderhead Pictures on Facebook">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                  <span>Facebook</span>
+                </a>
                 <a href="https://www.lulu.com/spotlight/josephrice" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-lulu" aria-label="Visit Joseph Rice Lulu Author Spotlight">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 6v6l4 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
                   <span>Lulu Author Spotlight</span>
@@ -325,14 +349,17 @@
           <!-- Right Column: Creative Narrative & Pillars -->
           <div class="about-narrative-col">
             <div class="about-story-card">
+              <div class="story-tagline-badge">
+                <span class="tagline-quote">"You've Been Caught In The Storm"</span>
+              </div>
               <h3 class="narrative-heading">
                 Stories Crafted with <span class="text-gradient">Passion & Vision</span>
               </h3>
               <p class="narrative-text">
-                Thunderhead Pictures is an independent creative studio established by author and filmmaker Joseph Rice. Dedicated to the craft of storytelling across multiple mediums, Thunderhead Pictures serves as the convergence point for cinematic video productions and published speculative fiction.
+                Thunderhead Pictures is an independent creative studio established by author and filmmaker Joseph Rice. Founded in 2010 with the release of the studio's debut video project <em>The Life of Joesy</em>, Thunderhead Pictures has grown into a versatile creative home uniting cinematic filmmaking, YouTube video series, audio podcasting, and published speculative fiction.
               </p>
               <p class="narrative-text">
-                From deep space exploration epics like <em>My Story in Space</em> to heartwarming illustrated adventures like <em>Peaches Banana Hope</em>, each project is forged with genuine dedication to authentic character journeys, rich worldbuilding, and independent artistic expression.
+                From deep space exploration sagas like <em>My Story in Space</em> to heartwarming illustrated adventures like <em>Peaches &amp; Banana Hope</em>, every story is forged with genuine dedication to authentic characters, rich worldbuilding, and independent expression.
               </p>
 
               <!-- Creative Pillars -->
@@ -345,7 +372,7 @@
                     </svg>
                   </div>
                   <h4 class="pillar-title">Independent Cinema</h4>
-                  <p class="pillar-desc">Producing engaging video stories, behind-the-scenes productions, and YouTube releases with cinematic atmosphere.</p>
+                  <p class="pillar-desc">Producing engaging video stories, acoustic productions, and YouTube releases with cinematic atmosphere.</p>
                 </div>
 
                 <div class="pillar-card">
@@ -356,36 +383,50 @@
                     </svg>
                   </div>
                   <h4 class="pillar-title">Authored Fiction</h4>
-                  <p class="pillar-desc">Writing full-length sci-fi sagas and illustrated novels available worldwide through premier print distributors.</p>
+                  <p class="pillar-desc">Writing full-length sci-fi sagas and illustrated novels available worldwide in hardcover, paperback, eBook, and audiobook.</p>
                 </div>
 
                 <div class="pillar-card">
                   <div class="pillar-icon">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                      <circle cx="9" cy="7" r="4"></circle>
-                      <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                      <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                      <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+                      <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                      <line x1="12" x2="12" y1="19" y2="22"></line>
                     </svg>
                   </div>
-                  <h4 class="pillar-title">Direct Connection</h4>
-                  <p class="pillar-desc">Maintaining direct relationships with viewers and readers through independent channels and self-hosted tech.</p>
+                  <h4 class="pillar-title">Audio & Podcasts</h4>
+                  <p class="pillar-desc">Sharing podcast discussions, audio story readings, and commentary across Spotify, Anchor, and audio providers.</p>
+                </div>
+              </div>
+
+              <!-- Faith & Foundations Card -->
+              <div class="faith-foundation-card">
+                <div class="faith-card-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 2v20M7 7h10"></path>
+                  </svg>
+                </div>
+                <div class="faith-card-content">
+                  <h4 class="faith-card-title">Faith & Purpose</h4>
+                  <p class="faith-card-text">
+                    Guided by Christian faith and scripture (Revelation 3:20 &amp; Matthew 5:11). In addition to creative fiction and filmmaking, Joseph is actively developing a dedicated digital Bible study resource and scripture foundation project.
+                  </p>
                 </div>
               </div>
 
               <!-- Key Highlights / Numbers -->
               <div class="about-milestones-row">
                 <div class="milestone-item">
+                  <span class="milestone-number">2010</span>
+                  <span class="milestone-label">Origin & First Film</span>
+                </div>
+                <div class="milestone-item">
                   <span class="milestone-number">3+</span>
-                  <span class="milestone-label">Published Volumes on Lulu</span>
+                  <span class="milestone-label">Published Lulu Books</span>
                 </div>
                 <div class="milestone-item">
-                  <span class="milestone-number">100%</span>
-                  <span class="milestone-label">Independent Creation</span>
-                </div>
-                <div class="milestone-item">
-                  <span class="milestone-number">Multi-Format</span>
-                  <span class="milestone-label">Hardcover, Paperback & eBook</span>
+                  <span class="milestone-number">Multi-Platform</span>
+                  <span class="milestone-label">Films, Books & Podcasts</span>
                 </div>
               </div>
             </div>
@@ -426,6 +467,24 @@
 
             <div class="contact-channel-card">
               <div class="channel-card-header">
+                <div class="channel-icon fb-icon-box">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="channel-title">Facebook Community</h3>
+                  <p class="channel-subtitle">Follow for announcements and updates</p>
+                </div>
+              </div>
+              <p class="channel-desc">Connect with the official Thunderhead Pictures community page on Facebook for social dispatches.</p>
+              <a href="https://www.facebook.com/thunderheadpictures" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                <span>Follow on Facebook</span>
+              </a>
+            </div>
+
+            <div class="contact-channel-card">
+              <div class="channel-card-header">
                 <div class="channel-icon lulu-icon-box">
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/>
@@ -440,6 +499,29 @@
               <p class="channel-desc">Browse Joseph Rice's complete catalog on Lulu with worldwide shipping and direct author royalties.</p>
               <a href="https://www.lulu.com/spotlight/josephrice" target="_blank" rel="noopener noreferrer" class="btn btn-lulu btn-sm">
                 <span>Open Lulu Spotlight</span>
+              </a>
+            </div>
+
+            <div class="contact-channel-card">
+              <div class="channel-card-header">
+                <div class="channel-icon mail-icon-box">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="channel-title">Direct Email</h3>
+                  <p class="channel-subtitle">thunderheadpictures@gmail.com</p>
+                </div>
+              </div>
+              <p class="channel-desc">Reach out directly for business inquiries, reviews, project discussions, or correspondence.</p>
+              <a href="mailto:thunderheadpictures@gmail.com" class="btn btn-outline btn-sm">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+                <span>Email Official Inbox</span>
               </a>
             </div>
 
@@ -527,32 +609,32 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <a href="#hero" class="brand-logo" aria-label="Thunderhead Pictures Home">
-            <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
-              <path d="m13 14-3 5h4l-2 5" stroke="var(--accent-gold)" stroke-width="2.2"/>
-            </svg>
-            <span>THUNDERHEAD PICTURES</span>
+          <a href="#hero" class="brand-logo footer-brand-logo" aria-label="Thunderhead Pictures Home">
+            <img src="assets/images/logo/thunderhead-logo-42.png" alt="Thunderhead Pictures" class="brand-logo-img" width="42" height="42" loading="lazy">
+            <span class="brand-logo-text">THUNDERHEAD PICTURES</span>
           </a>
           <p>The centralized hub for creator filmmaking, video storytelling, and authored fiction publications.</p>
         </div>
 
         <div class="footer-col">
-          <h3 class="footer-heading">Navigation</h3>
+          <h3 class="footer-heading">Hubs & Pages</h3>
           <div class="footer-links">
-            <a href="#hero">Home</a>
-            <a href="#videos">Videos & Films</a>
-            <a href="#books">Books & Novels</a>
-            <a href="#about">About Creator</a>
-            <a href="#contact">Contact</a>
+            <a href="index.html">Home</a>
+            <a href="films.html">Films & Series Hub</a>
+            <a href="books.html">Books & Audiobooks</a>
+            <a href="podcast.html">Podcast Hub</a>
+            <a href="index.html#about">About Creator</a>
+            <a href="index.html#contact">Contact</a>
           </div>
         </div>
 
         <div class="footer-col">
           <h3 class="footer-heading">Social & Channel</h3>
           <div class="footer-links">
-            <a href="https://www.youtube.com/@thunderheadpictures" target="_blank" rel="noopener noreferrer">YouTube Channel (@thunderheadpictures)</a>
+            <a href="https://www.youtube.com/@thunderheadpictures" target="_blank" rel="noopener noreferrer">YouTube (@thunderheadpictures)</a>
+            <a href="https://www.facebook.com/thunderheadpictures" target="_blank" rel="noopener noreferrer">Facebook (Thunderhead Pictures)</a>
             <a href="https://www.lulu.com/spotlight/josephrice" target="_blank" rel="noopener noreferrer">Lulu Author Spotlight (Joseph Rice)</a>
+            <a href="mailto:thunderheadpictures@gmail.com">Official Email</a>
           </div>
         </div>
       </div>

@@ -49,10 +49,16 @@
         "badge": "Direct from Author (Lulu)"
       },
       {
-        "store": "Listen to Audiobook",
-        "url": "https://www.lulu.com/spotlight/josephrice",
+        "store": "Buy Paperback on Amazon",
+        "url": "https://www.amazon.com/My-Story-Space-Joseph-Rice/dp/138791653X",
         "primary": false,
-        "badge": "Audiobook Edition"
+        "badge": "Amazon Paperback"
+      },
+      {
+        "store": "Audible & Amazon Audiobook",
+        "url": "https://www.amazon.com/My-Story-in-Space/dp/B09C6PCCB7",
+        "primary": false,
+        "badge": "Audiobook & Audible"
       },
       {
         "store": "Joseph Rice Lulu Spotlight",
@@ -81,6 +87,18 @@
         "url": "https://www.lulu.com/shop/joseph-rice/my-story-in-space-2/hardcover/product-6dvrne.html",
         "primary": true,
         "badge": "Hardcover on Lulu"
+      },
+      {
+        "store": "Buy on Amazon",
+        "url": "https://www.amazon.com/My-Story-Space-Joseph-Rice/dp/1678054542",
+        "primary": false,
+        "badge": "Amazon Edition"
+      },
+      {
+        "store": "Kindle eBook on Amazon",
+        "url": "https://www.amazon.com/My-Story-Space-Hannah-Adventures-ebook/dp/B0B7C5W792",
+        "primary": false,
+        "badge": "Amazon Kindle"
       },
       {
         "store": "Get eBook Edition",

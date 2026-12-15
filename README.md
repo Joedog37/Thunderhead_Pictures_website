@@ -9,7 +9,7 @@ The platform showcases independent films, YouTube video productions, published b
 ## ⚡ Architecture & Features
 
 - **Pure Web Standards**: Built with semantic HTML5, modern CSS3 variables, and vanilla JavaScript for 100% uptime, zero build churn, and instantaneous (<1.0s) load speed.
-- **Dynamic YouTube Media Showcase**: Automated channel highlights with responsive modal iframe playback and structured offline fallback (`data/videos.json`).
+- **Dynamic YouTube Media Showcase**: Latest channel uploads are loaded from YouTube's public RSS feed through the `cors.dev` CORS proxy, with `data/videos.json` and embedded videos as fallbacks.
 - **Lulu Author Spotlight Integration**: Direct purchasing channels for official print/digital editions (*Peaches & Banana Hope*, *My Story in Space*, *My Story In Space 2: Tammy & Hannah Burden Adventures*) with excerpt reading modals.
 - **Audiobook & Podcast Support**: Integrated audio distribution metadata and support for podcast streaming expansions.
 - **Full SEO & Structured Data**: Pre-configured JSON-LD Schema.org graphs (`Person`, `Book`, `VideoObject`, `Organization`), Open Graph cards, and Twitter tags.

@@ -5,8 +5,16 @@
 
 window.Thunderhead = window.Thunderhead || {};
 
+const YOUTUBE_CHANNEL_ID = 'UCdaLG2eOSy28l-5s31QVKXQ';
+const YOUTUBE_FEED_URL = `https://proxy.cors.dev/https://www.youtube.com/feeds/videos.xml?channel_id=${YOUTUBE_CHANNEL_ID}`;
+const YOUTUBE_FEED_TIMEOUT_MS = 8000;
+const ATOM_NAMESPACE = 'http://www.w3.org/2005/Atom';
+const YOUTUBE_NAMESPACE = 'http://www.youtube.com/xml/schemas/2015';
+const MEDIA_NAMESPACE = 'http://search.yahoo.com/mrss/';
+
 let activeVideos = [];
 let currentCategory = 'all';
+let lastFocusedVideoTrigger = null;
 
 document.addEventListener('DOMContentLoaded', () => {
   void initVideos();
@@ -30,20 +38,31 @@ async function initVideos() {
   `;
 
   try {
-    const response = await fetch('data/videos.json');
-    if (response.ok) {
-      const videos = await response.json();
-      activeVideos = videos;
-      renderVideoSection(videos);
-      setupFeaturedHero(videos);
-    } else {
-      console.warn(`⚡ Failed to load videos dataset (status ${response.status}). Using fallback dataset.`);
+    activeVideos = await fetchChannelVideos();
+  } catch (error) {
+    console.warn('⚡ Failed to load the YouTube channel feed. Using the local video catalog.', error);
+    try {
+      const response = await fetch('data/videos.json', { cache: 'no-store' });
+      if (response.ok) {
+        const videos = await response.json();
+        if (Array.isArray(videos) && videos.length > 0) {
+          activeVideos = videos;
+        } else {
+          console.warn('⚡ Video catalog is empty or invalid. Using embedded fallback video dataset.');
+          useFallbackVideos();
+        }
+      } else {
+        console.warn(`⚡ Video catalog request failed with status ${response.status}. Using embedded fallback video dataset.`);
+        useFallbackVideos();
+      }
+    } catch (fallbackError) {
+      console.warn('⚡ Using embedded fallback video dataset:', fallbackError);
       useFallbackVideos();
     }
-  } catch (error) {
-    console.warn('⚡ Using embedded fallback video dataset:', error);
-    useFallbackVideos();
   }
+
+  renderVideoSection(activeVideos);
+  setupFeaturedHero(activeVideos);
 
   function useFallbackVideos() {
     activeVideos = [
@@ -65,8 +84,6 @@ async function initVideos() {
         category: "Deep Dives & Lore"
       }
     ];
-    renderVideoSection(activeVideos);
-    setupFeaturedHero(activeVideos);
   }
 
   // Setup modal listeners
@@ -74,8 +91,12 @@ async function initVideos() {
   modalBackdrop?.addEventListener('click', closeVideoModal);
 
   window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && videoModal && videoModal.classList.contains('active')) {
+    if (!videoModal || !videoModal.classList.contains('active')) return;
+
+    if (e.key === 'Escape') {
       closeVideoModal();
+    } else if (e.key === 'Tab') {
+      trapModalFocus(videoModal, e);
     }
   });
 
@@ -87,6 +108,58 @@ async function initVideos() {
       openVideoModal(featuredVideo.id, featuredVideo.title);
     }
   });
+}
+
+async function fetchChannelVideos() {
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), YOUTUBE_FEED_TIMEOUT_MS);
+
+  try {
+    const response = await fetch(YOUTUBE_FEED_URL, {
+      cache: 'no-store',
+      credentials: 'omit',
+      signal: controller.signal
+    });
+    if (!response.ok) {
+      throw new Error(`YouTube feed request failed with status ${response.status}`);
+    }
+
+    const feed = new DOMParser().parseFromString(await response.text(), 'application/xml');
+    if (feed.getElementsByTagName('parsererror').length > 0) {
+      throw new Error('YouTube returned an invalid channel feed');
+    }
+
+    const videos = Array.from(feed.getElementsByTagNameNS(ATOM_NAMESPACE, 'entry'))
+      .map((entry) => {
+        const id = getXmlText(entry, YOUTUBE_NAMESPACE, 'videoId');
+        if (!/^[A-Za-z0-9_-]{11}$/.test(id)) return null;
+
+        return {
+          id,
+          title: getXmlText(entry, ATOM_NAMESPACE, 'title') || 'Untitled YouTube video',
+          description: getXmlText(entry, MEDIA_NAMESPACE, 'description'),
+          thumbnail: `https://img.youtube.com/vi/${id}/hqdefault.jpg`,
+          publishedAt: getXmlText(entry, ATOM_NAMESPACE, 'published'),
+          category: 'Latest Uploads',
+          featured: false
+        };
+      })
+      .filter(Boolean)
+      .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
+
+    if (videos.length === 0) {
+      throw new Error('YouTube channel feed contains no usable videos');
+    }
+
+    videos[0].featured = true;
+    return videos;
+  } finally {
+    clearTimeout(timeoutId);
+  }
+}
+
+function getXmlText(parent, namespace, localName) {
+  return parent.getElementsByTagNameNS(namespace, localName)[0]?.textContent?.trim() || '';
 }
 
 function renderVideoSection(videos) {
@@ -266,6 +339,8 @@ function openVideoModal(videoId, title) {
 
   if (!modal || !iframe) return;
 
+  lastFocusedVideoTrigger = document.activeElement;
+
   if (titleEl) {
     titleEl.textContent = title || 'Thunderhead Production';
   }
@@ -300,6 +375,26 @@ function closeVideoModal() {
   // Clear src to immediately stop playback audio and video
   if (iframe) {
     iframe.src = '';
+  }
+
+  if (lastFocusedVideoTrigger && lastFocusedVideoTrigger.isConnected) {
+    lastFocusedVideoTrigger.focus();
+  }
+  lastFocusedVideoTrigger = null;
+}
+
+function trapModalFocus(modal, event) {
+  const focusable = Array.from(modal.querySelectorAll('a[href], button:not([disabled]), iframe, [tabindex]:not([tabindex="-1"])'));
+  if (focusable.length === 0) return;
+
+  const first = focusable[0];
+  const last = focusable[focusable.length - 1];
+  if (event.shiftKey && (document.activeElement === first || !modal.contains(document.activeElement))) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && (document.activeElement === last || !modal.contains(document.activeElement))) {
+    event.preventDefault();
+    first.focus();
   }
 }
 

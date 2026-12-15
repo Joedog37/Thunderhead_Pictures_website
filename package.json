@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "start": "npx serve .",
-    "test": "node -e \"console.log('Static site files verified.')\""
+    "test": "node --test"
   },
   "private": true
 }

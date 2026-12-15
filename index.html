@@ -11,7 +11,7 @@
   <meta name="keywords" content="Thunderhead Pictures, Joseph Rice, My Story in Space, Peaches and Banana Hope, independent film, sci-fi author, YouTube creator, Lulu author spotlight, space fiction">
   <meta name="author" content="Joseph Rice">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#0a0d14">
+  <meta name="theme-color" content="#080909">
   <link rel="canonical" href="https://thunderheadpictures.com/">
 
   <!-- Favicon and App Icons -->
@@ -49,7 +49,7 @@
   <link rel="preconnect" href="https://www.youtube.com">
   <link rel="preconnect" href="https://img.youtube.com">
   <link rel="preconnect" href="https://assets.lulu.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
 
   <!-- Core Stylesheet -->
   <link rel="stylesheet" href="css/styles.css">
@@ -179,7 +179,7 @@
     <div class="container header-container">
       <a href="#hero" class="brand-logo" aria-label="Thunderhead Pictures Home">
         <img src="assets/images/logo/thunderhead-logo-40.png" alt="Thunderhead Pictures" class="brand-logo-img" width="40" height="40" loading="eager">
-        <span class="brand-logo-text">THUNDERHEAD</span>
+        <span class="brand-logo-text">THUNDERHEAD<br>PICTURES</span>
       </a>
 
       <!-- Desktop Navigation Menu -->
@@ -194,11 +194,7 @@
 
       <!-- Header Action Links & Mobile Button -->
       <div class="header-actions">
-        <a href="https://www.youtube.com/@thunderheadpictures" target="_blank" rel="noopener noreferrer" class="nav-social-btn" aria-label="Visit Thunderhead Pictures YouTube Channel">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-          </svg>
-        </a>
+        <a href="#newsletter-form" class="nav-newsletter-btn">Join Newsletter</a>
 
         <!-- Mobile Drawer Toggle Button -->
         <button type="button" class="mobile-nav-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer">
@@ -247,22 +243,23 @@
             <span class="text-gradient">Worlds in Print.</span>
           </h1>
           <p class="hero-description">
-            Welcome to Thunderhead Pictures. The central creative hub for cinematic YouTube productions, independent filmmaking, and published book series.
+            Joseph Rice's film, book, and podcast studio &mdash; crafting immersive stories across screen, page, and sound.
           </p>
           <div class="hero-cta-group">
             <button type="button" id="hero-play-featured-btn" class="btn btn-primary">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-              <span>Watch Latest Release</span>
+              <span>Watch the Reel</span>
             </button>
             <a href="#books" class="btn btn-secondary">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10"/></svg>
               <span>Explore Books</span>
             </a>
-            <a href="https://www.youtube.com/@thunderheadpictures" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+            <a href="podcast.html" class="btn btn-ghost">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="2" width="6" height="12" rx="3"></rect>
+                <path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4m-4 0h8"></path>
               </svg>
-              <span>Subscribe on YouTube</span>
+              <span>Listen to the Podcast</span>
             </a>
           </div>
         </div>
@@ -274,30 +271,54 @@
       </div>
     </section>
 
-    <!-- Videos & Films Section -->
-    <section id="videos" class="section section-videos" aria-labelledby="videos-heading">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag">Cinematic Portfolio</span>
-          <h2 id="videos-heading" class="section-title">Latest Productions & Videos</h2>
-          <p class="section-subtitle">Discover our original productions, video releases, and storytelling journeys on YouTube.</p>
+    <!-- Featured Work Dashboard -->
+    <section class="home-showcase" aria-label="Featured films, videos, and books">
+      <div class="container home-showcase-grid">
+        <div class="home-showcase-column home-video-column">
+          <!-- Videos & Films Section -->
+          <section id="videos" class="section section-videos" aria-labelledby="videos-heading">
+            <div class="container">
+              <div class="section-header">
+                <span class="section-tag">Cinematic Portfolio</span>
+                <h2 id="videos-heading" class="section-title">Latest Productions & Videos</h2>
+                <p class="section-subtitle">Discover our original productions, video releases, and storytelling journeys on YouTube.</p>
+              </div>
+              <div id="video-grid" class="video-grid">
+                <!-- Populated dynamically via js/youtube.js in Step 2 -->
+              </div>
+            </div>
+          </section>
         </div>
-        <div id="video-grid" class="video-grid">
-          <!-- Populated dynamically via js/youtube.js in Step 2 -->
-        </div>
-      </div>
-    </section>
 
-    <!-- Books & Author Works Section -->
-    <section id="books" class="section section-books" aria-labelledby="books-heading">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag">Literary Works</span>
-          <h2 id="books-heading" class="section-title">Published & Upcoming Books</h2>
-          <p class="section-subtitle">Explore written novels, excerpts, world lore, and direct order options via Lulu and book distributors.</p>
-        </div>
-        <div id="book-grid" class="book-grid">
-          <!-- Populated dynamically via js/books.js -->
+        <div class="home-showcase-column home-book-column">
+          <!-- Books & Author Works Section -->
+          <section id="books" class="section section-books" aria-labelledby="books-heading">
+            <div class="container">
+              <div class="section-header">
+                <span class="section-tag">Literary Works</span>
+                <h2 id="books-heading" class="section-title">Published & Upcoming Books</h2>
+                <p class="section-subtitle">Explore written novels, excerpts, world lore, and direct order options via Lulu and book distributors.</p>
+              </div>
+              <div id="book-grid" class="book-grid">
+                <!-- Populated dynamically via js/books.js -->
+              </div>
+            </div>
+          </section>
+
+          <a href="podcast.html" class="home-podcast-card">
+            <span class="home-podcast-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="2" width="6" height="12" rx="3"></rect>
+                <path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4m-4 0h8"></path>
+              </svg>
+            </span>
+            <span class="home-podcast-copy">
+              <span class="home-podcast-eyebrow">Listen &amp; Discover</span>
+              <strong class="home-podcast-title">Thunderhead Podcast</strong>
+              <span class="home-podcast-description">Creator commentary, audio drama readings, and deep-lore discussions.</span>
+              <span class="home-podcast-link">Explore the Podcast Hub <span aria-hidden="true">&rarr;</span></span>
+            </span>
+          </a>
         </div>
       </div>
     </section>

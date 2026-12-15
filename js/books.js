@@ -143,7 +143,7 @@
     if (!bookGrid) return;
 
     try {
-      const response = await fetch('data/books.json');
+      const response = await fetch('data/books.json', { cache: 'no-store' });
       if (response.ok) {
         booksData = await response.json();
       } else {
@@ -310,7 +310,7 @@
       const isUpcoming = book.status === 'upcoming';
 
       return `
-        <article class="book-card" data-book-id="${escapeHtml(book.id)}">
+        <article class="book-card" data-book-id="${escapeHtml(book.id)}" tabindex="-1">
           <div class="book-cover-wrap">
             <img src="${escapeHtml(book.coverImage)}" 
                  alt="Book Cover: ${escapeHtml(book.title)}" 
@@ -511,10 +511,29 @@
     }
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && bookModal.classList.contains('open')) {
+      if (!bookModal.classList.contains('open')) return;
+
+      if (e.key === 'Escape') {
         closeBookModal();
+      } else if (e.key === 'Tab') {
+        trapModalFocus(e);
       }
     });
+  }
+
+  function trapModalFocus(event) {
+    const focusable = Array.from(bookModal.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'));
+    if (focusable.length === 0) return;
+
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && (document.activeElement === first || !bookModal.contains(document.activeElement))) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && (document.activeElement === last || !bookModal.contains(document.activeElement))) {
+      event.preventDefault();
+      first.focus();
+    }
   }
 
   /**

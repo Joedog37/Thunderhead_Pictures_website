@@ -158,13 +158,6 @@
           <p class="section-subtitle">Click "Read Excerpt" on any title below to sample opening chapters and view store purchase links.</p>
         </div>
 
-        <!-- Filter Controls -->
-        <div class="book-filters" role="tablist" aria-label="Filter Books by Category">
-          <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All Works</button>
-          <button type="button" class="filter-btn" data-filter="Sci-Fi Novel" role="tab" aria-selected="false">Sci-Fi Novels</button>
-          <button type="button" class="filter-btn" data-filter="Illustrated / Fiction" role="tab" aria-selected="false">Illustrated Fiction</button>
-        </div>
-
         <!-- Book Catalog Grid -->
         <div id="book-grid" class="book-grid">
           <!-- Hydrated dynamically via js/books.js -->
@@ -201,7 +194,7 @@
 
             <div class="book-modal-store-section">
               <h4 class="store-section-title">Available Store Editions</h4>
-              <div id="book-modal-links" class="store-links-list">
+              <div id="book-modal-store-links" class="store-links-list">
                 <!-- Hydrated dynamically -->
               </div>
             </div>
@@ -211,6 +204,7 @@
           <div class="book-modal-content">
             <div class="book-synopsis-box">
               <h4 class="modal-section-heading">Synopsis</h4>
+              <p id="book-modal-tagline" class="book-modal-tagline"></p>
               <p id="book-modal-synopsis" class="book-synopsis-text"></p>
             </div>
 
